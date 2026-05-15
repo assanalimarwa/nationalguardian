@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Единая платформа НГ РК</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-emblem">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><path d="M16 2L3 9v14l13 7 13-7V9L16 2z" fill="#1a56db" opacity=".15"/><path d="M16 2L3 9v14l13 7 13-7V9L16 2z" stroke="#1a56db" stroke-width="1.5"/><path d="M16 8l-7 4v8l7 4 7-4v-8l-7-4z" fill="#1a56db" opacity=".3"/></svg>
+    </div>
+    <div class="logo-text">
+      <span class="logo-title">НГ РК</span>
+      <span class="logo-sub">Единая платформа</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a class="nav-item active" data-page="dashboard" href="#">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Главная
+    </a>
+
+    <div class="nav-divider">ИИ-агенты</div>
+
+    <a class="nav-item" data-page="agent1" href="#">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Детекция аномального поведения
+    </a>
+    <a class="nav-item" data-page="agent2" href="#">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      Распознавание ГРНЗ
+    </a>
+    <a class="nav-item" data-page="agent3" href="#">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Корпоративный ИИ-агент
+    </a>
+    <a class="nav-item" data-page="agent4" href="#">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
+      Анализ НПА
+    </a>
+    <a class="nav-item" data-page="agent5" href="#">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      Аналитика и доклады
+    </a>
+
+    <div class="nav-divider">Система</div>
+
+    <a class="nav-item" data-page="monitor" href="#">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      Мониторинг
+    </a>
+    <a class="nav-item" data-page="settings" href="#">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93A10 10 0 0 0 4.93 19.07M19.07 4.93l-1.44 1.44M4.93 19.07l1.44-1.44"/><path d="M19.07 19.07A10 10 0 0 0 4.93 4.93M19.07 19.07l-1.44-1.44M4.93 4.93l1.44 1.44"/></svg>
+      Настройки
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="status-dot active"></div>
+    <span>Система активна</span>
+    <span class="status-time" id="clock"></span>
+  </div>
+</aside>
+
+<main class="main" id="main">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-toggle" id="menuToggle">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <span class="breadcrumb" id="breadcrumb">Главная</span>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-badge">
+        <span class="pulse-dot"></span>Защищённый контур
+      </div>
+      <div class="topbar-user">
+        <div class="user-avatar">НГ</div>
+        <span>Оператор</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-container">
+
+    <!-- ── DASHBOARD ── -->
+    <div class="page active" id="page-dashboard">
+      <div class="dash-hero">
+        <div class="dash-hero-text">
+          <p class="dash-eyebrow">Национальная гвардия Республики Казахстан</p>
+          <h1>Единая платформа<br/>ИИ-агентов</h1>
+          <p class="dash-sub">Пять интеллектуальных агентов в едином защищённом контуре</p>
+        </div>
+        <div class="dash-kpi">
+          <div class="kpi"><div class="kpi-val" data-count="5">0</div><div class="kpi-label">Агентов</div></div>
+          <div class="kpi-sep"></div>
+          <div class="kpi"><div class="kpi-val" data-count="99.7">0</div><div class="kpi-label">% Аптайм</div></div>
+          <div class="kpi-sep"></div>
+          <div class="kpi"><div class="kpi-val" data-count="1240">0</div><div class="kpi-label">Запросов/сут</div></div>
+        </div>
+      </div>
+
+      <div class="agents-grid">
+        <div class="agent-card" data-page="agent1">
+          <div class="ac-icon red"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <div class="ac-body">
+            <h3>Детекция аномального поведения</h3>
+            <p>Выявление агрессии и нетипичного поведения в режиме реального времени</p>
+          </div>
+          <div class="ac-footer">
+            <span class="chip green">Активен</span>
+            <svg class="ac-arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+
+        <div class="agent-card" data-page="agent2">
+          <div class="ac-icon amber"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+          <div class="ac-body">
+            <h3>Распознавание ГРНЗ</h3>
+            <p>Автоматический контроль въезда/выезда и идентификация транспортных средств</p>
+          </div>
+          <div class="ac-footer">
+            <span class="chip green">Активен</span>
+            <svg class="ac-arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+
+        <div class="agent-card" data-page="agent3">
+          <div class="ac-icon green"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <div class="ac-body">
+            <h3>Корпоративный ИИ-агент</h3>
+            <p>Защищённый ведомственный помощник для генерации документов и служебных запросов</p>
+          </div>
+          <div class="ac-footer">
+            <span class="chip green">Активен</span>
+            <svg class="ac-arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+
+        <div class="agent-card" data-page="agent4">
+          <div class="ac-icon blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg></div>
+          <div class="ac-body">
+            <h3>Анализ НПА</h3>
+            <p>Интеллектуальный поиск и анализ нормативно-правовых актов РК</p>
+          </div>
+          <div class="ac-footer">
+            <span class="chip green">Активен</span>
+            <svg class="ac-arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+
+        <div class="agent-card" data-page="agent5">
+          <div class="ac-icon purple"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+          <div class="ac-body">
+            <h3>Аналитика и доклады</h3>
+            <p>Автоматическое формирование докладов, справок и аналитических материалов</p>
+          </div>
+          <div class="ac-footer">
+            <span class="chip green">Активен</span>
+            <svg class="ac-arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="feed-title">Последние события</div>
+      <div class="activity-feed">
+        <div class="af-item"><span class="af-dot green"></span><span class="af-time">09:42</span><span class="af-text">Детекция аномального поведения — зафиксирован инцидент на КПП №3</span><span class="af-chip alert">Тревога</span></div>
+        <div class="af-item"><span class="af-dot blue"></span><span class="af-time">09:38</span><span class="af-text">ГРНЗ — ТС A123BC зарегистрировано при въезде</span><span class="af-chip">ГРНЗ</span></div>
+        <div class="af-item"><span class="af-dot green"></span><span class="af-time">09:31</span><span class="af-text">Корп. ИИ — сформирован служебный рапорт</span><span class="af-chip">ИИ</span></div>
+        <div class="af-item"><span class="af-dot blue"></span><span class="af-time">09:14</span><span class="af-text">НПА — запрос анализа по теме «применение специальных средств»</span><span class="af-chip">НПА</span></div>
+        <div class="af-item"><span class="af-dot green"></span><span class="af-time">08:55</span><span class="af-text">Аналитика — сгенерирован еженедельный доклад</span><span class="af-chip">Доклад</span></div>
+      </div>
+    </div>
+
+    <!-- ── AGENT 1 ── -->
+    <div class="page" id="page-agent1">
+      <div class="page-header">
+        <div>
+          <h2>Детекция аномального поведения</h2>
+          <p>Выявление агрессии и нетипичного поведения · Биометрическая идентификация · Интеграция с СКУД</p>
+        </div>
+        <div class="page-header-right">
+          <span class="chip green">Активен</span>
+          <a class="system-link" href="http://your-system-url.kz" target="_blank" rel="noopener">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Открыть систему
+          </a>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="col-wide">
+          <!-- Video tabs -->
+          <div class="video-tabs">
+            <button class="vtab active" data-tab="v1-cam1">Камера 1</button>
+            <button class="vtab" data-tab="v1-cam2">Камера 2</button>
+            <button class="vtab" data-tab="v1-cam3">Камера 3</button>
+          </div>
+
+          <div class="vtab-panel active" id="v1-cam1">
+            <div class="cam-wrap">
+              <video id="aggressionVideo" src="aggression.mp4" autoplay muted loop playsinline></video>
+              <div class="cam-hud top">
+                <span class="hud-rec">● REC</span>
+                <span>КПП-01 · Камера 1</span>
+                <span id="cam-time">--:--:--</span>
+              </div>
+              <div class="cam-hud bottom">
+                <span>ИИ-анализ активен</span>
+                <span class="hud-alert" id="aggrAlert">⚠ ОБНАРУЖЕНА АГРЕССИЯ</span>
+              </div>
+              <div class="video-controls">
+                <button class="vc-btn" id="vcPlay"><svg id="vcIcon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg></button>
+                <button class="vc-btn" id="vcMute"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+                <input class="vc-seek" id="vcSeek" type="range" min="0" max="100" value="0"/>
+                <button class="vc-btn" id="vcFullscreen"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="vtab-panel" id="v1-cam2">
+            <div class="cam-wrap">
+              <video src="aggression2.mp4" autoplay muted loop playsinline onerror="showVideoPlaceholder(this,'aggression2.mp4')"></video>
+              <div class="cam-hud top"><span class="hud-rec">● REC</span><span>Сектор Б · Камера 2</span><span class="cam-time-badge">--:--:--</span></div>
+              <div class="cam-hud bottom"><span>ИИ-анализ активен</span><span class="hud-ok">✓ Норма</span></div>
+            </div>
+          </div>
+
+          <div class="vtab-panel" id="v1-cam3">
+            <div class="cam-wrap">
+              <video src="aggression3.mp4" autoplay muted loop playsinline onerror="showVideoPlaceholder(this,'aggression3.mp4')"></video>
+              <div class="cam-hud top"><span class="hud-rec">● REC</span><span>КПП-03 · Камера 3</span><span class="cam-time-badge">--:--:--</span></div>
+              <div class="cam-hud bottom"><span>ИИ-анализ активен</span><span class="hud-ok">✓ Норма</span></div>
+            </div>
+          </div>
+
+          <div class="section-label" style="margin-top:20px">Журнал событий</div>
+          <div class="log-table">
+            <div class="log-row hdr"><span>Время</span><span>Событие</span><span>Уверенность</span><span>Статус</span><span>Камера</span></div>
+            <div class="log-row"><span>09:42:11</span><span>Агрессивное поведение</span><span class="conf hi">97.2%</span><span class="chip red sm">Тревога</span><span>КПП-01</span></div>
+            <div class="log-row"><span>09:41:03</span><span>Идентификация — Петров В.К.</span><span class="conf hi">96.1%</span><span class="chip green sm">Норма</span><span>КПП-02</span></div>
+            <div class="log-row log-alert"><span>09:40:27</span><span>Неизвестное лицо</span><span class="conf lo">—</span><span class="chip red sm">Тревога</span><span>КПП-01</span></div>
+            <div class="log-row"><span>09:38:55</span><span>Идентификация — Сидоров Р.Т.</span><span class="conf hi">99.2%</span><span class="chip green sm">Норма</span><span>Сектор Б</span></div>
+            <div class="log-row"><span>09:35:10</span><span>Подозрительное поведение</span><span class="conf mid">87.3%</span><span class="chip amber sm">Проверка</span><span>КПП-03</span></div>
+          </div>
+        </div>
+
+        <div class="col-narrow">
+          <div class="section-label">За сутки</div>
+          <div class="stat-grid">
+            <div class="stat-box"><div class="stat-val green">1 247</div><div class="stat-lbl">Идентифицировано</div></div>
+            <div class="stat-box"><div class="stat-val red">3</div><div class="stat-lbl">Тревог</div></div>
+            <div class="stat-box"><div class="stat-val amber">14</div><div class="stat-lbl">Проверок</div></div>
+            <div class="stat-box"><div class="stat-val blue">99.1%</div><div class="stat-lbl">Точность</div></div>
+          </div>
+
+          <div class="section-label" style="margin-top:20px">Интеграции</div>
+          <div class="int-list">
+            <div class="int-row on"><span class="int-dot"></span>Ведомственные БД</div>
+            <div class="int-row on"><span class="int-dot"></span>Ситуационный центр</div>
+            <div class="int-row on"><span class="int-dot"></span>СКУД</div>
+            <div class="int-row off"><span class="int-dot off"></span>МВД (ожидание)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── AGENT 2 ── -->
+    <div class="page" id="page-agent2">
+      <div class="page-header">
+        <div>
+          <h2>Распознавание ГРНЗ</h2>
+          <p>Автоматическая идентификация ТС · Контроль периметра · Аналитика транспортных потоков</p>
+        </div>
+        <span class="chip green">Активен</span>
+      </div>
+
+      <div class="two-col">
+        <div class="col-wide">
+          <div class="section-label">Активные камеры — периметр</div>
+          <div class="cam-grid-2">
+
+            <div class="photo-slot" id="photoSlot1">
+              <img id="plateImg1" src="bmw.png" alt="КПП Въезд" onerror="this.style.display='none';document.getElementById('photoFallback1').style.display='flex'"/>
+              <div class="photo-fallback" id="photoFallback1">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <span>Поместите <strong>plates1.jpg</strong> в папку проекта</span>
+              </div>
+              <div class="cam-hud top"><span class="hud-rec">● CAM</span><span>КПП Въезд</span><span id="plate-time">--:--:--</span></div>
+              <div class="cam-hud bottom"><span>Камера 1 · ИИ-распознавание</span><span class="hud-ok">✓ ОПОЗНАНО</span></div>
+            </div>
+
+            <div class="photo-slot" id="photoSlot2">
+              <img id="plateImg2" src="camry.png" alt="КПП Выезд" onerror="this.style.display='none';document.getElementById('photoFallback2').style.display='flex'"/>
+              <div class="photo-fallback" id="photoFallback2">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <span>Поместите <strong>plates2.jpg</strong> в папку проекта</span>
+              </div>
+              <div class="cam-hud top"><span class="hud-rec">● CAM</span><span>КПП Выезд · Шлагбаум</span></div>
+              <div class="cam-hud bottom"><span>Камера 2 · ИИ-распознавание</span><span class="hud-alert">⚠ ОЖИДАНИЕ</span></div>
+            </div>
+
+          </div>
+
+          <div class="section-label" style="margin-top:20px">История транспортных средств</div>
+          <div class="log-table">
+            <div class="log-row hdr"><span>Время</span><span>Номер</span><span>Марка</span><span>Направление</span><span>Статус</span></div>
+            <div class="log-row"><span>09:47</span><span class="plate-num">A 123 BC 01</span><span>Toyota LC</span><span>Въезд</span><span class="chip green sm">Разрешён</span></div>
+            <div class="log-row"><span>09:44</span><span class="plate-num">B 456 KA 01</span><span>Lada Vesta</span><span>Выезд</span><span class="chip green sm">Разрешён</span></div>
+            <div class="log-row log-alert"><span>09:40</span><span class="plate-num">C 789 XY 02</span><span>—</span><span>Въезд</span><span class="chip red sm">Запрещён</span></div>
+            <div class="log-row"><span>09:33</span><span class="plate-num">D 001 NG 01</span><span>УАЗ 3151</span><span>Въезд</span><span class="chip green sm">Разрешён</span></div>
+            <div class="log-row"><span>09:21</span><span class="plate-num">E 222 AB 01</span><span>Hyundai</span><span>Выезд</span><span class="chip green sm">Разрешён</span></div>
+          </div>
+        </div>
+
+        <div class="col-narrow">
+          <div class="section-label">За сутки</div>
+          <div class="stat-grid">
+            <div class="stat-box"><div class="stat-val green">342</div><div class="stat-lbl">Въездов</div></div>
+            <div class="stat-box"><div class="stat-val blue">318</div><div class="stat-lbl">Выездов</div></div>
+            <div class="stat-box"><div class="stat-val red">2</div><div class="stat-lbl">Запрещено</div></div>
+            <div class="stat-box"><div class="stat-val green">99.5%</div><div class="stat-lbl">Распознано</div></div>
+          </div>
+          <div class="section-label" style="margin-top:20px">Интеграции</div>
+          <div class="int-list">
+            <div class="int-row on"><span class="int-dot"></span>База разрешённых ТС</div>
+            <div class="int-row on"><span class="int-dot"></span>Ситуационный центр</div>
+            <div class="int-row off"><span class="int-dot off"></span>База МВД (в разработке)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── AGENT 3: FULL-SCREEN CHAT ── -->
+    <div class="page" id="page-agent3">
+      <div class="chat-layout">
+        <div class="chat-sidebar">
+          <div class="chat-sidebar-header">
+            <span>ИИ-агент НГ РК</span>
+            <button class="new-chat-btn" id="newChatBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Новый чат
+            </button>
+          </div>
+          <div class="chat-history">
+            <div class="ch-section">Сегодня</div>
+            <div class="ch-item active">Служебная записка — инструктаж</div>
+            <div class="ch-item">Разъяснение приказа №142</div>
+            <div class="ch-item">Анализ регламента по СКУД</div>
+            <div class="ch-section">Вчера</div>
+            <div class="ch-item">Составить рапорт о происшествии</div>
+            <div class="ch-item">Запрос по кадровым нормам</div>
+            <div class="ch-item">Аналитическая справка КПП-01</div>
+          </div>
+          <div class="chat-sidebar-footer">
+            <div class="csf-badge">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Защищённый контур
+            </div>
+            <div class="csf-badge">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              Логирование включено
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-main">
+          <div class="chat-topbar">
+            <div class="chat-topbar-info">
+              <div class="chat-avatar">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <div>
+                <div class="chat-topbar-name">Корпоративный ИИ-агент</div>
+                <div class="chat-topbar-status"><span class="pulse-dot sm"></span>Онлайн · Данные не покидают контур</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-messages" id="chatMessages">
+            <div class="chat-msg sys">
+              <div class="msg-av sys-av">НГ</div>
+              <div class="msg-wrap">
+                <div class="msg-name">ИИ-агент НГ РК</div>
+                <div class="msg-bubble sys-bubble">Здравствуйте. Я корпоративный ИИ-агент Национальной гвардии Республики Казахстан.<br/><br/>Готов помочь с:<br/>• Составлением служебных документов (письма, приказы, справки)<br/>• Разъяснением нормативных положений и внутренних регламентов<br/>• Поиском информации в ведомственных базах данных<br/>• Ответами на служебные вопросы<br/><br/>Все запросы обрабатываются строго внутри защищённого контура.</div>
+                <div class="msg-time">09:00</div>
+              </div>
+            </div>
+            <div class="chat-msg user">
+              <div class="msg-wrap right">
+                <div class="msg-bubble user-bubble">Составь служебную записку о проведении внепланового инструктажа по мерам пожарной безопасности.</div>
+                <div class="msg-time">09:31</div>
+              </div>
+              <div class="msg-av user-av">ОП</div>
+            </div>
+            <div class="chat-msg sys">
+              <div class="msg-av sys-av">НГ</div>
+              <div class="msg-wrap">
+                <div class="msg-name">ИИ-агент НГ РК</div>
+                <div class="msg-bubble sys-bubble"><strong>СЛУЖЕБНАЯ ЗАПИСКА</strong><br/><br/>Начальнику войсковой части №___<br/>от: Дежурного офицера<br/><br/>В соответствии с требованиями пожарной безопасности прошу организовать проведение внепланового инструктажа личного состава в срок до __.__.2025.<br/><br/>Основание: предписание пожарного надзора №___ от ____.<br/><br/>Приложение: план инструктажа на 2 л.<br/><br/><div class="doc-actions"><button class="doc-btn">Скопировать</button><button class="doc-btn">Сохранить</button></div></div>
+                <div class="msg-time">09:31</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-input-area">
+            <div class="chat-prompts" id="chatPrompts">
+              <button class="prompt-chip" data-prompt="Составь приказ о назначении дежурного по части">Составить приказ</button>
+              <button class="prompt-chip" data-prompt="Объясни порядок применения специальных средств согласно регламенту НГ РК">Разъяснить регламент</button>
+              <button class="prompt-chip" data-prompt="Подготовь аналитическую справку по инцидентам за неделю">Аналитическая справка</button>
+              <button class="prompt-chip" data-prompt="Найди в ведомственной базе приказы по охране периметра">Поиск в базе данных</button>
+            </div>
+            <div class="chat-input-wrap">
+              <textarea class="chat-input" id="chatInput" placeholder="Введите запрос…" rows="1"></textarea>
+              <button class="chat-send" id="chatSend">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </div>
+            <div class="chat-disclaimer">Данные обрабатываются внутри защищённого контура · Передача вовне запрещена · Все запросы логируются</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── AGENT 4 ── -->
+    <!-- ── AGENT 4: NPA ANALYSIS (AI-Expert style) ── -->
+    <div class="page" id="page-agent4">
+
+      <!-- Top bar with tabs + run button -->
+      <div class="npa-topbar">
+        <div class="npa-tabs">
+          <button class="npa-tab active" data-npatab="upload">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Загрузка документов
+          </button>
+          <button class="npa-tab" data-npatab="results" id="npaResultsTab">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            Результаты экспертизы
+            <span class="npa-tab-badge" id="npaTabBadge" style="display:none">0</span>
+          </button>
+        </div>
+        <button class="npa-run-btn" id="npaRunBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+          Запустить анализ
+        </button>
+      </div>
+
+      <!-- TAB: Upload -->
+      <div class="npa-tabpanel active" id="npatab-upload">
+        <div class="npa-upload-header">
+          <h2>Загрузка документов</h2>
+          <p>Загрузите нормативные документы для проверки и регламенты, с которыми будет проводиться сравнение</p>
+        </div>
+
+        <!-- Group A -->
+        <div class="npa-group">
+          <div class="npa-group-header">
+            <span class="npa-group-title">Группа А — Проверяемые документы</span>
+            <span class="npa-group-badge analysis">АНАЛИЗ</span>
+          </div>
+          <div class="npa-dropzone" id="dropA">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+            <p class="dz-title">Перетащите файлы сюда</p>
+            <p class="dz-sub">или нажмите для выбора</p>
+            <div class="dz-chips"><span>PDF</span><span>DOCX</span><span>TXT</span><span>XLSX</span></div>
+            <input type="file" multiple accept=".pdf,.docx,.txt,.xlsx" id="fileInputA"/>
+          </div>
+          <div class="npa-file-list" id="fileListA"></div>
+        </div>
+
+        <!-- Group B -->
+        <div class="npa-group" style="margin-top:20px">
+          <div class="npa-group-header">
+            <span class="npa-group-title">Группа Б — Регламенты и НПА (эталон)</span>
+            <span class="npa-group-badge etalon">ЭТАЛОН</span>
+          </div>
+          <div class="npa-dropzone" id="dropB">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <p class="dz-title">Перетащите регламенты сюда</p>
+            <p class="dz-sub">ГОСТы, законы, внутренние стандарты</p>
+            <div class="dz-chips"><span>PDF</span><span>DOCX</span><span>TXT</span></div>
+            <input type="file" multiple accept=".pdf,.docx,.txt" id="fileInputB"/>
+          </div>
+          <div class="npa-file-list" id="fileListB"></div>
+        </div>
+
+        <!-- Analysis type -->
+        <div class="npa-analysis-type">
+          <div class="nat-title">Тип анализа</div>
+          <div class="nat-grid">
+            <label class="nat-item"><input type="checkbox" checked/><span>Поиск прямых противоречий</span></label>
+            <label class="nat-item"><input type="checkbox" checked/><span>Поиск отсутствующих сущностей</span></label>
+            <label class="nat-item"><input type="checkbox" checked/><span>Анализ рисков</span></label>
+            <label class="nat-item"><input type="checkbox" checked/><span>Проверка перекрёстных ссылок</span></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: Results -->
+      <div class="npa-tabpanel" id="npatab-results">
+
+        <!-- Progress overlay (shown during analysis) -->
+        <div class="npa-progress-wrap" id="npaProgressWrap" style="display:none">
+          <div class="npa-progress-box">
+            <div class="npb-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <div class="npb-title">Выполняется анализ документов…</div>
+            <div class="npb-steps" id="npbSteps">
+              <div class="npb-step active" id="npbs1">Индексирование документов</div>
+              <div class="npb-step" id="npbs2">Сравнение с НПА-эталонами</div>
+              <div class="npb-step" id="npbs3">Поиск противоречий</div>
+              <div class="npb-step" id="npbs4">Формирование заключений</div>
+            </div>
+            <div class="npb-bar"><div class="npb-fill" id="npbFill"></div></div>
+            <div class="npb-pct" id="npbPct">0%</div>
+          </div>
+        </div>
+
+        <!-- Empty state (before first run) -->
+        <div class="npa-empty" id="npaEmpty">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <p>Загрузите документы и нажмите «Запустить анализ»</p>
+        </div>
+
+        <!-- Results layout (shown after analysis) -->
+        <div class="npa-results-layout" id="npaResultsLayout" style="display:none">
+
+          <!-- Left: document viewer -->
+          <div class="npa-doc-panel">
+            <div class="ndp-toolbar">
+              <span class="ndp-filename" id="ndpFilename">документ.pdf</span>
+              <div class="ndp-pages" id="ndpPages">
+                <button class="ndp-page-btn active">Стр. 1</button>
+                <button class="ndp-page-btn">Стр. 2</button>
+                <button class="ndp-page-btn">Стр. 3</button>
+              </div>
+            </div>
+            <div class="ndp-viewer" id="ndpViewer">
+              <!-- Rendered document pages -->
+              <div class="ndp-page-preview">
+                <div class="ndp-mock-doc">
+                  <div class="nmd-header">
+                    <div class="nmd-h-row"><span class="nmd-label">Наименование стройки</span><span class="nmd-val">Строительство жилого дома по ул. Абая, Алматы</span></div>
+                    <div class="nmd-h-row"><span class="nmd-label">Наименование объекта</span><span class="nmd-val">Компрессорная</span></div>
+                  </div>
+                  <div class="nmd-title">ЛОКАЛЬНАЯ СМЕТА № 2-07-04-07</div>
+                  <div class="nmd-subtitle">(Локальный сметный расчёт)</div>
+                  <div class="nmd-table">
+                    <div class="nmd-tr nmd-th"><span>№</span><span>Шифр и номер позиции</span><span>Наименование</span><span>Ед.</span><span>Кол.</span><span>Стоимость</span></div>
+                    <div class="nmd-tr highlight-row"><span>1.1</span><span class="nmd-code">243-106-0501</span><span>Кабель ВВГнг 3х1,5</span><span>м</span><span>150</span><span>12 450</span></div>
+                    <div class="nmd-tr"><span>1.2</span><span class="nmd-code">314-050-0213</span><span>Труба ПВХ D=20 мм</span><span>м</span><span>80</span><span>4 800</span></div>
+                    <div class="nmd-tr highlight-row"><span>1.3</span><span class="nmd-code">243-106-0501</span><span>Кабель ВВГнг 3х1,5</span><span>м</span><span>200</span><span>16 600</span></div>
+                    <div class="nmd-tr"><span>1.4</span><span class="nmd-code">261-307-0784</span><span>Выключатель автомат. 16А</span><span>шт</span><span>12</span><span>8 640</span></div>
+                    <div class="nmd-tr"><span>1.5</span><span class="nmd-code">248-309-0823</span><span>Счётчик электроэнергии</span><span>шт</span><span>4</span><span>57 960</span></div>
+                  </div>
+                  <div class="nmd-total">ИТОГО ПО СМЕТЕ: <strong>789 032 тг.</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: results panel -->
+          <div class="npa-findings-panel">
+            <div class="nfp-summary">
+              <div class="nfp-title">Результаты экспертизы</div>
+              <div class="nfp-badges">
+                <span class="nfp-badge">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                  <span id="nfpSverki">7</span> сверок
+                </span>
+                <span class="nfp-badge">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+                  <span id="nfpFiles">3</span> файла
+                </span>
+              </div>
+              <div class="nfp-counts">
+                <div class="nfp-count red"><span id="cntCrit">4</span><span>Критических</span></div>
+                <div class="nfp-count amber"><span id="cntWarn">6</span><span>Предупреждений</span></div>
+                <div class="nfp-count blue"><span id="cntInfo">9</span><span>Инфо/Риски</span></div>
+              </div>
+              <div class="nfp-filter-row">
+                <button class="nfp-filter active" data-filter="all">Все</button>
+                <button class="nfp-filter" data-filter="critical">Критические</button>
+                <button class="nfp-filter" data-filter="warning">Предупреждения</button>
+                <button class="nfp-filter" data-filter="info">Инфо</button>
+              </div>
+            </div>
+
+            <div class="nfp-list" id="nfpList">
+
+              <div class="nfp-item critical" data-severity="critical">
+                <div class="nfp-item-header">
+                  <span class="nfp-item-title">Неполная маркировка кабеля (отсутствие категории)</span>
+                  <span class="nfp-severity critical">КРИТИЧЕСКИЙ</span>
+                </div>
+                <div class="nfp-location">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Позиция 1.1 (Шифр 243-106-0501) · <a class="nfp-link" href="#">нажмите для перехода</a>
+                </div>
+                <div class="nfp-quote">«ВВГнг 3х1,5»</div>
+                <div class="nfp-norm">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                  ГОСТ 31996-2012, п. 4.1 (е), п. 6.3.2
+                </div>
+                <p class="nfp-desc">Исполнение «нг» (не распространяющий горение при групповой прокладке) обязательно должно содержать категорию испытания в скобках: (А), (А F/R) или (В). Обозначение «нг» без категории является устаревшим и не соответствует стандарту.</p>
+                <div class="nfp-rec">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  <span><strong>Рекомендация:</strong> Изменить наименование на соответствующее ТЗ и Проекту, например: ВВГнг(А)-0,66 3х1,5 или ВВГнг(А)-LS.</span>
+                </div>
+              </div>
+
+              <div class="nfp-item critical" data-severity="critical">
+                <div class="nfp-item-header">
+                  <span class="nfp-item-title">Неполная маркировка кабеля</span>
+                  <span class="nfp-severity critical">КРИТИЧЕСКИЙ</span>
+                </div>
+                <div class="nfp-location">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Позиция 1.3 (Шифр 243-106-0501) · <a class="nfp-link" href="#">нажмите для перехода</a>
+                </div>
+                <div class="nfp-quote">«ВВГнг 3х1,5»</div>
+                <div class="nfp-norm">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                  ГОСТ 31996-2012, п. 4.3
+                </div>
+                <p class="nfp-desc">Отсутствует категория пожарной безопасности (А). Указанное обозначение не является актуальной редакцией маркировки.</p>
+                <div class="nfp-rec">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  <span><strong>Рекомендация:</strong> Привести маркировку в полное соответствие с п. 4.3 ГОСТ 31996-2012 (добавить категорию, например «(А)»).</span>
+                </div>
+              </div>
+
+              <div class="nfp-item warning" data-severity="warning">
+                <div class="nfp-item-header">
+                  <span class="nfp-item-title">Устаревший ГОСТ на трубы ПВХ</span>
+                  <span class="nfp-severity warning">ПРЕДУПРЕЖДЕНИЕ</span>
+                </div>
+                <div class="nfp-location">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Позиция 1.2 (Шифр 314-050-0213) · <a class="nfp-link" href="#">нажмите для перехода</a>
+                </div>
+                <div class="nfp-quote">«Труба ПВХ D=20 мм»</div>
+                <div class="nfp-norm">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                  СТ РК 2591-2014, п. 5.2
+                </div>
+                <p class="nfp-desc">Ссылка на устаревшую редакцию стандарта на трубы ПВХ. Действует редакция 2020 года с изменёнными требованиями к маркировке и испытаниям.</p>
+                <div class="nfp-rec">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  <span><strong>Рекомендация:</strong> Актуализировать ссылку на СТ РК 2591-2020.</span>
+                </div>
+              </div>
+
+              <div class="nfp-item warning" data-severity="warning">
+                <div class="nfp-item-header">
+                  <span class="nfp-item-title">Отсутствует ссылка на НПА в позиции автомата</span>
+                  <span class="nfp-severity warning">ПРЕДУПРЕЖДЕНИЕ</span>
+                </div>
+                <div class="nfp-location">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Позиция 1.4 (Шифр 261-307-0784) · <a class="nfp-link" href="#">нажмите для перехода</a>
+                </div>
+                <div class="nfp-quote">«Выключатель автоматический 16А»</div>
+                <div class="nfp-norm">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                  ГОСТ IEC 60898-1-2020
+                </div>
+                <p class="nfp-desc">В спецификации не указан класс отключения автомата (тип B, C или D). Согласно требованиям проекта для данной линии необходим тип C.</p>
+                <div class="nfp-rec">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  <span><strong>Рекомендация:</strong> Уточнить тип выключателя — ВА 16А тип С (или эквивалент по ГОСТ IEC 60898-1-2020).</span>
+                </div>
+              </div>
+
+              <div class="nfp-item info" data-severity="info">
+                <div class="nfp-item-header">
+                  <span class="nfp-item-title">Цена не соответствует ССЦ РК 2024</span>
+                  <span class="nfp-severity info">ИНФО</span>
+                </div>
+                <div class="nfp-location">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Позиция 1.5 (Шифр 248-309-0823)
+                </div>
+                <div class="nfp-quote">Счётчик электроэнергии — 14 490 тг/шт</div>
+                <div class="nfp-norm">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                  ССЦ РК 8.04.08-2024
+                </div>
+                <p class="nfp-desc">Указанная цена превышает действующий сборник сметных цен на 8.3%. Рекомендуется пересмотреть и привести к актуальным расценкам.</p>
+                <div class="nfp-rec">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  <span><strong>Рекомендация:</strong> Скорректировать цену до 13 380 тг/шт согласно ССЦ РК 8.04.08-2024, таблица 248.</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── AGENT 5: ANALYTICS & REPORTS ── -->
+    <div class="page" id="page-agent5">
+
+      <!-- Top toolbar -->
+      <div class="a5-topbar">
+        <div>
+          <h2 class="a5-title">Аналитика и доклады</h2>
+          <p class="a5-sub">Консолидация данных · Автоматические выводы · Интеграция с ведомственными ИС</p>
+        </div>
+        <div class="a5-topbar-right">
+          <span class="chip green">Активен</span>
+          <button class="a5-gen-btn" id="generateBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Сформировать документ
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI row -->
+      <div class="a5-kpi-row">
+        <div class="a5-kpi-card">
+          <div class="a5-kpi-icon blue"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+          <div><div class="a5-kpi-val">38</div><div class="a5-kpi-lbl">Докладов за месяц</div></div>
+        </div>
+        <div class="a5-kpi-card">
+          <div class="a5-kpi-icon green"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div><div class="a5-kpi-val">94%</div><div class="a5-kpi-lbl">Принято без правок</div></div>
+        </div>
+        <div class="a5-kpi-card">
+          <div class="a5-kpi-icon amber"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div><div class="a5-kpi-val">4.2 ч</div><div class="a5-kpi-lbl">Экономия в сутки</div></div>
+        </div>
+        <div class="a5-kpi-card">
+          <div class="a5-kpi-icon purple"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+          <div><div class="a5-kpi-val">5</div><div class="a5-kpi-lbl">Источников данных</div></div>
+        </div>
+      </div>
+
+      <div class="a5-layout">
+
+        <!-- LEFT: builder + preview -->
+        <div class="a5-left">
+
+          <!-- Document type tabs -->
+          <div class="a5-type-tabs" id="a5TypeTabs">
+            <button class="a5-type-tab active" data-doctype="Еженедельный доклад руководству">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              Доклад
+            </button>
+            <button class="a5-type-tab" data-doctype="Аналитическая справка">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+              Справка
+            </button>
+            <button class="a5-type-tab" data-doctype="Статистический отчёт">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              Статистика
+            </button>
+            <button class="a5-type-tab" data-doctype="Сравнительный анализ">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              Сравнение
+            </button>
+            <button class="a5-type-tab" data-doctype="Оперативная сводка">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              Сводка
+            </button>
+          </div>
+
+          <!-- Config panel -->
+          <div class="a5-config">
+            <div class="a5-config-row">
+              <div class="a5-config-field">
+                <label>Период</label>
+                <select class="rb-select" id="a5Period">
+                  <option>Текущая неделя</option>
+                  <option>Текущий месяц</option>
+                  <option>Текущий квартал</option>
+                  <option>Произвольный период</option>
+                </select>
+              </div>
+              <div class="a5-config-field">
+                <label>Адресат</label>
+                <select class="rb-select">
+                  <option>Командующий НГ РК</option>
+                  <option>Начальник штаба</option>
+                  <option>Оперативный дежурный</option>
+                </select>
+              </div>
+            </div>
+            <div class="a5-sources-label">Источники данных</div>
+            <div class="a5-sources-grid">
+              <label class="a5-src-item">
+                <input type="checkbox" checked/>
+                <div class="a5-src-icon blue"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+                <span>Кадровые данные</span>
+              </label>
+              <label class="a5-src-item">
+                <input type="checkbox" checked/>
+                <div class="a5-src-icon red"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+                <span>Видеоаналитика</span>
+              </label>
+              <label class="a5-src-item">
+                <input type="checkbox" checked/>
+                <div class="a5-src-icon amber"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+                <span>Оперативные отчёты</span>
+              </label>
+              <label class="a5-src-item">
+                <input type="checkbox"/>
+                <div class="a5-src-icon purple"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+                <span>Статистические ИС</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Preview -->
+          <div class="a5-preview-header">
+            <span class="a5-preview-title">Предпросмотр документа</span>
+            <div class="a5-preview-actions" id="a5PreviewActions">
+              <button class="a5-action-btn" id="a5CopyBtn">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Скопировать
+              </button>
+              <button class="a5-action-btn primary" id="a5ExportBtn">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Экспорт PDF
+              </button>
+            </div>
+          </div>
+          <div class="a5-doc-preview" id="reportPreview">
+            <div class="a5-doc-letterhead">
+              <div class="a5-doc-org">НАЦИОНАЛЬНАЯ ГВАРДИЯ РЕСПУБЛИКИ КАЗАХСТАН</div>
+              <div class="a5-doc-unit">Войсковая часть №____</div>
+            </div>
+            <div class="a5-doc-stamp">
+              <div>УТВЕРЖДАЮ</div>
+              <div>Командир в/ч №____</div>
+              <div>_______________ / ФИО /</div>
+              <div>«__» ________ 2025 г.</div>
+            </div>
+            <div class="a5-doc-title" id="a5DocTitle">ЕЖЕНЕДЕЛЬНЫЙ ДОКЛАД</div>
+            <div class="a5-doc-period" id="a5DocPeriod">за период: 06.01.2025 — 12.01.2025</div>
+            <div class="a5-doc-meta">Сформирован: ИИ-агент НГ РК · <span id="a5DocDate"></span></div>
+            <div id="a5DocSections">
+              <div class="a5-doc-section">
+                <div class="a5-doc-section-title">1. Обстановка на объектах</div>
+                <p>За отчётный период зафиксировано 1 247 проходов через КПП. Нештатных ситуаций — 3 (все отработаны дежурными сменами в установленные сроки). Транспортных инцидентов — 2 (въезд незарегистрированных ТС, уведомлена дежурная служба).</p>
+              </div>
+              <div class="a5-doc-section">
+                <div class="a5-doc-section-title">2. Кадровая ситуация</div>
+                <p>Личный состав укомплектован на 98.2% от штата. Количество больничных листов: 4. Внеплановых нарядов: 7. Дисциплинарных взысканий за период: 0.</p>
+              </div>
+              <div class="a5-doc-section">
+                <div class="a5-doc-section-title">3. Результаты видеоаналитики</div>
+                <p>Система детекции аномального поведения зафиксировала 3 тревожных события. Все инциденты отработаны. Система ГРНЗ распознала 660 транспортных средств (въезд+выезд), отказано в проезде — 2 ТС.</p>
+              </div>
+              <div class="a5-doc-section">
+                <div class="a5-doc-section-title">4. Выводы и рекомендации</div>
+                <p>Обстановка на охраняемых объектах оценивается как стабильная. <strong>Рекомендуется:</strong> усилить контроль на КПП-01 в ночное время (22:00–06:00); провести инструктаж суточного наряда по работе с системой ГРНЗ; актуализировать базу разрешённых ТС.</p>
+              </div>
+            </div>
+            <div class="a5-doc-footer">
+              <div>Исполнитель: ИИ-агент НГ РК</div>
+              <div>Дата формирования: <span id="a5FooterDate"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: history + integrations -->
+        <div class="a5-right">
+
+          <div class="a5-section-head">История документов</div>
+          <div class="a5-doc-history">
+            <div class="a5-hist-item active">
+              <div class="a5-hist-icon blue"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg></div>
+              <div class="a5-hist-body">
+                <div class="a5-hist-name">Еженедельный доклад</div>
+                <div class="a5-hist-meta">13.01.2025 · 09:00</div>
+              </div>
+              <span class="chip green sm">Принят</span>
+            </div>
+            <div class="a5-hist-item">
+              <div class="a5-hist-icon purple"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/></svg></div>
+              <div class="a5-hist-body">
+                <div class="a5-hist-name">Аналитическая справка КПП</div>
+                <div class="a5-hist-meta">10.01.2025 · 14:30</div>
+              </div>
+              <span class="chip green sm">Принят</span>
+            </div>
+            <div class="a5-hist-item">
+              <div class="a5-hist-icon amber"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+              <div class="a5-hist-body">
+                <div class="a5-hist-name">Статистический отчёт — декабрь</div>
+                <div class="a5-hist-meta">05.01.2025 · 11:15</div>
+              </div>
+              <span class="chip green sm">Принят</span>
+            </div>
+            <div class="a5-hist-item">
+              <div class="a5-hist-icon red"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+              <div class="a5-hist-body">
+                <div class="a5-hist-name">Оперативная сводка</div>
+                <div class="a5-hist-meta">03.01.2025 · 20:00</div>
+              </div>
+              <span class="chip amber sm">На правках</span>
+            </div>
+            <div class="a5-hist-item">
+              <div class="a5-hist-icon blue"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+              <div class="a5-hist-body">
+                <div class="a5-hist-name">Сравнительный анализ Q4</div>
+                <div class="a5-hist-meta">28.12.2024 · 16:45</div>
+              </div>
+              <span class="chip green sm">Принят</span>
+            </div>
+          </div>
+
+          <div class="a5-section-head" style="margin-top:18px">Источники данных</div>
+          <div class="a5-integrations">
+            <div class="a5-int-row">
+              <div class="a5-int-left">
+                <div class="a5-int-dot on"></div>
+                <div>
+                  <div class="a5-int-name">База кадровых данных</div>
+                  <div class="a5-int-meta">Синхр. 09:00 · 1 247 записей</div>
+                </div>
+              </div>
+              <span class="chip green sm">Online</span>
+            </div>
+            <div class="a5-int-row">
+              <div class="a5-int-left">
+                <div class="a5-int-dot on"></div>
+                <div>
+                  <div class="a5-int-name">Видеоаналитика (Аг. 1, 2)</div>
+                  <div class="a5-int-meta">Синхр. 09:42 · 1 907 событий</div>
+                </div>
+              </div>
+              <span class="chip green sm">Online</span>
+            </div>
+            <div class="a5-int-row">
+              <div class="a5-int-left">
+                <div class="a5-int-dot on"></div>
+                <div>
+                  <div class="a5-int-name">Оперативные отчёты</div>
+                  <div class="a5-int-meta">Синхр. 08:55 · 14 документов</div>
+                </div>
+              </div>
+              <span class="chip green sm">Online</span>
+            </div>
+            <div class="a5-int-row">
+              <div class="a5-int-left">
+                <div class="a5-int-dot off"></div>
+                <div>
+                  <div class="a5-int-name">Статистические ИС</div>
+                  <div class="a5-int-meta">Не подключено</div>
+                </div>
+              </div>
+              <span class="chip sm">Офлайн</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ── MONITOR ── -->
+    <div class="page" id="page-monitor">
+      <div class="page-header"><div><h2>Мониторинг системы</h2><p>Состояние всех агентов в реальном времени</p></div></div>
+      <div class="monitor-grid">
+        <div class="monitor-card"><div class="mc-top"><span class="mc-name">Детекция аномального поведения</span><span class="chip green sm">Online</span></div><div class="mc-bar"><div class="mc-fill" style="width:72%"></div></div><div class="mc-meta"><span>CPU: 72%</span><span>RAM: 4.1 GB</span><span>Задержка: 12ms</span></div></div>
+        <div class="monitor-card"><div class="mc-top"><span class="mc-name">Распознавание ГРНЗ</span><span class="chip green sm">Online</span></div><div class="mc-bar"><div class="mc-fill" style="width:41%"></div></div><div class="mc-meta"><span>CPU: 41%</span><span>RAM: 2.2 GB</span><span>Задержка: 8ms</span></div></div>
+        <div class="monitor-card"><div class="mc-top"><span class="mc-name">Корпоративный ИИ-агент</span><span class="chip green sm">Online</span></div><div class="mc-bar"><div class="mc-fill" style="width:28%"></div></div><div class="mc-meta"><span>CPU: 28%</span><span>RAM: 8.7 GB</span><span>Задержка: 340ms</span></div></div>
+        <div class="monitor-card"><div class="mc-top"><span class="mc-name">Анализ НПА</span><span class="chip green sm">Online</span></div><div class="mc-bar"><div class="mc-fill" style="width:19%"></div></div><div class="mc-meta"><span>CPU: 19%</span><span>RAM: 3.4 GB</span><span>Задержка: 210ms</span></div></div>
+        <div class="monitor-card"><div class="mc-top"><span class="mc-name">Аналитика и доклады</span><span class="chip green sm">Online</span></div><div class="mc-bar"><div class="mc-fill" style="width:33%"></div></div><div class="mc-meta"><span>CPU: 33%</span><span>RAM: 5.1 GB</span><span>Задержка: 180ms</span></div></div>
+      </div>
+    </div>
+
+    <!-- ── SETTINGS ── -->
+    <div class="page" id="page-settings">
+      <div class="page-header"><div><h2>Настройки платформы</h2><p>Безопасность · Уведомления · Версии агентов</p></div></div>
+      <div class="settings-grid">
+        <div class="settings-card"><div class="sc-head">Безопасность</div>
+          <div class="dep-row"><span>Контур развёртывания</span><span class="chip green sm">Закрытый</span></div>
+          <div class="dep-row"><span>Шифрование</span><span class="chip green sm">AES-256</span></div>
+          <div class="dep-row"><span>Внешние соединения</span><span class="chip red sm">Заблокированы</span></div>
+          <div class="dep-row"><span>Аудит-лог</span><span class="chip green sm">Включён</span></div>
+        </div>
+        <div class="settings-card"><div class="sc-head">Уведомления</div>
+          <div class="dep-row"><span>Тревожные события</span><span class="chip green sm">Включены</span></div>
+          <div class="dep-row"><span>СМС-оповещение</span><span class="chip green sm">Активно</span></div>
+          <div class="dep-row"><span>Email-рассылка</span><span class="chip amber sm">Настройка</span></div>
+        </div>
+        <div class="settings-card"><div class="sc-head">Версии агентов</div>
+          <div class="dep-row"><span>Детекция поведения</span><span class="chip blue-tag sm">v2.4.1</span></div>
+          <div class="dep-row"><span>ГРНЗ</span><span class="chip blue-tag sm">v1.9.3</span></div>
+          <div class="dep-row"><span>Корп. ИИ</span><span class="chip blue-tag sm">v3.1.0</span></div>
+          <div class="dep-row"><span>НПА</span><span class="chip blue-tag sm">v1.7.2</span></div>
+          <div class="dep-row"><span>Аналитика</span><span class="chip blue-tag sm">v2.0.5</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
